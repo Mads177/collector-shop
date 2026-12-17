@@ -1,0 +1,46 @@
+# --- Documents du CESI : jamais publiés ---
+*.pdf
+*.xlsx
+!docs/**/*.pdf
+PROMPT_COLLECTOR.md
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pem
+!**/certs/ca-public.pem
+kubeconfig*
+secrets/
+*.secret.yaml
+
+# --- .NET ---
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+coverage*/
+*.coverage
+*.cobertura.xml
+
+# --- Angular / Node ---
+node_modules/
+dist/
+.angular/
+playwright-report/
+test-results/
+
+# --- IDE / OS ---
+.idea/
+.vscode/*
+!.vscode/extensions.json
+Thumbs.db
+.DS_Store
+
+# --- Claude Code : réglages locaux ---
+.claude/settings.local.json

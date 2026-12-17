@@ -1,0 +1,203 @@
+﻿# Mesure mémoire de référence - 2026-12-17 11:09:24 +01:00
+## docker info (limite VM)
+MemTotal=8244133888 octets, CPUs=8
+
+### A. Docker au repos (aucun conteneur)
+troc-kafka
+troc-rabbitmq
+redis-commander
+redis
+cassandra
+mongo
+mongo-express
+mongodb_container
+redis-server
+smart_city_pipeline-kafka-1
+smart_city_pipeline-kibana-1
+smart_city_pipeline-elasticsearch-1
+smart_city_pipeline-zookeeper-1
+usermanagement
+accountsmanagement
+rabbitmq
+repos-sqlserverAccount-1
+repos-sqlserverUser-1
+priceless_meninsky
+lucid_pare
+RAM Windows libre: 4,04 Go / 15,85 Go
+vmmemWSL (VM Docker) : 578 Mo
+## wsl -d docker-desktop free -m
+              total        used        free      shared  buff/cache   available
+Mem:           7862         495        7059           4         309        7218
+Swap:          2048           0        2048
+
+### B. Création d'un cluster k3d vide : k3d cluster create mesure-ref (11:09:27)
+[36mINFO[0m[0000] Prep: Network                                
+[36mINFO[0m[0000] Created network 'k3d-mesure-ref'             
+[36mINFO[0m[0000] Created image volume k3d-mesure-ref-images   
+[36mINFO[0m[0000] Starting new tools node...                   
+[36mINFO[0m[0001] Creating node 'k3d-mesure-ref-server-0'      
+[36mINFO[0m[0005] Pulling image 'ghcr.io/k3d-io/k3d-tools:5.9.0' 
+[36mINFO[0m[0008] Pulling image 'docker.io/rancher/k3s:v1.35.5-k3s1' 
+[36mINFO[0m[0010] Starting node 'k3d-mesure-ref-tools'         
+[36mINFO[0m[0018] Creating LoadBalancer 'k3d-mesure-ref-serverlb' 
+[36mINFO[0m[0020] Pulling image 'ghcr.io/k3d-io/k3d-proxy:5.9.0' 
+[36mINFO[0m[0024] Using the k3d-tools node to gather environment information 
+[36mINFO[0m[0024] Starting new tools node...                   
+[36mINFO[0m[0024] Starting node 'k3d-mesure-ref-tools'         
+[36mINFO[0m[0026] Starting cluster 'mesure-ref'                
+[36mINFO[0m[0026] Starting servers...                          
+[36mINFO[0m[0026] Starting node 'k3d-mesure-ref-server-0'      
+[36mINFO[0m[0033] All agents already running.                  
+[36mINFO[0m[0033] Starting helpers...                          
+[36mINFO[0m[0033] Starting node 'k3d-mesure-ref-serverlb'      
+[36mINFO[0m[0040] Injecting records for hostAliases (incl. host.k3d.internal) and for 3 network members into CoreDNS configmap... 
+[36mINFO[0m[0042] Cluster 'mesure-ref' created successfully!   
+[36mINFO[0m[0042] You can now use it like this:                
+kubectl cluster-info
+attente 90 s pour metrics-server...
+## kubectl get pods -A
+kubectl : E1217 11:12:01.212267   10952 memcache.go:265] "Unhandled Error" err="couldn't get current server API group 
+list: Get \"https://host.docker.internal:54165/api?timeout=32s\": dial tcp 10.138.128.128:54165: connectex: A 
+connection attempt failed because the connected party did not properly respond after a period of time, or established 
+connection failed because connected host has failed to respond."
+Au caractère Ligne:16 : 27
++ "## kubectl get pods -A"; kubectl get pods -A
++                           ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (E1217 11:12:01....ed to respond.":String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+E1217 11:12:22.345795   10952 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get 
+\"https://host.docker.internal:54165/api?timeout=32s\": dial tcp 10.138.128.128:54165: connectex: A connection attempt 
+failed because the connected party did not properly respond after a period of time, or established connection failed 
+because connected host has failed to respond."
+E1217 11:12:43.413939   10952 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get 
+\"https://host.docker.internal:54165/api?timeout=32s\": dial tcp 10.138.128.128:54165: connectex: A connection attempt 
+failed because the connected party did not properly respond after a period of time, or established connection failed 
+because connected host has failed to respond."
+E1217 11:13:04.470872   10952 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get 
+\"https://host.docker.internal:54165/api?timeout=32s\": dial tcp 10.138.128.128:54165: connectex: A connection attempt 
+failed because the connected party did not properly respond after a period of time, or established connection failed 
+because connected host has failed to respond."
+E1217 11:13:25.535079   10952 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get 
+\"https://host.docker.internal:54165/api?timeout=32s\": dial tcp 10.138.128.128:54165: connectex: A connection attempt 
+failed because the connected party did not properly respond after a period of time, or established connection failed 
+because connected host has failed to respond."
+Unable to connect to the server: dial tcp 10.138.128.128:54165: connectex: A connection attempt failed because the 
+connected party did not properly respond after a period of time, or established connection failed because connected 
+host has failed to respond.
+## kubectl top node
+kubectl : Unable to connect to the server: dial tcp 10.138.128.128:54165: connectex: A connection attempt failed 
+because the connected party did not properly respond after a period of time, or established connection failed because 
+connected host has failed to respond.
+Au caractère Ligne:17 : 24
++ "## kubectl top node"; kubectl top node
++                        ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unable to conne...led to respond.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+## kubectl top pods -A
+kubectl : Unable to connect to the server: dial tcp 10.138.128.128:54165: connectex: A connection attempt failed 
+because the connected party did not properly respond after a period of time, or established connection failed because 
+connected host has failed to respond.
+Au caractère Ligne:18 : 27
++ "## kubectl top pods -A"; kubectl top pods -A
++                           ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unable to conne...led to respond.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+## docker stats --no-stream
+NAME                      MEM USAGE / LIMIT     CPU %
+k3d-mesure-ref-tools      2.762MiB / 7.678GiB   0.00%
+k3d-mesure-ref-serverlb   10.42MiB / 7.678GiB   0.00%
+k3d-mesure-ref-server-0   744MiB / 7.678GiB     19.23%
+RAM Windows libre: 2,39 Go / 15,85 Go
+vmmemWSL (VM Docker) : 3065 Mo
+## wsl -d docker-desktop free -m
+              total        used        free      shared  buff/cache   available
+Mem:           7862        1217        4562           4        2082        6452
+Swap:          2048           0        2048
+
+### C. Suppression : k3d cluster delete mesure-ref (11:14:11)
+[36mINFO[0m[0000] Deleting cluster 'mesure-ref'                
+[36mINFO[0m[0003] Deleting cluster network 'k3d-mesure-ref'    
+[36mINFO[0m[0003] Deleting 1 attached volumes...               
+[36mINFO[0m[0003] Removing cluster details from default kubeconfig... 
+[36mINFO[0m[0003] Removing standalone kubeconfig file (if there is one)... 
+[36mINFO[0m[0003] Successfully deleted cluster mesure-ref!     
+
+
+# Diagnostic de l'échec kubectl - 2026-12-17 11:14:39 +01:00
+Cause : le fichier hosts (ligne ajoutée par Docker Desktop) associe host.docker.internal à 10.138.128.128 (IP de l'interface Wi-Fi) ; k3d écrit cette adresse dans le kubeconfig et la connexion échoue (délai dépassé).
+Correctif : exposer l'API sur la boucle locale avec --api-port 127.0.0.1:6550
+
+### B bis. k3d cluster create mesure-ref --api-port 127.0.0.1:6550 --wait (11:14:39)
+[36mINFO[0m[0000] Prep: Network                                
+[36mINFO[0m[0000] Created network 'k3d-mesure-ref'             
+[36mINFO[0m[0000] Created image volume k3d-mesure-ref-images   
+[36mINFO[0m[0000] Starting new tools node...                   
+[36mINFO[0m[0000] Starting node 'k3d-mesure-ref-tools'         
+[36mINFO[0m[0001] Creating node 'k3d-mesure-ref-server-0'      
+[36mINFO[0m[0001] Creating LoadBalancer 'k3d-mesure-ref-serverlb' 
+[36mINFO[0m[0001] Using the k3d-tools node to gather environment information 
+[36mINFO[0m[0002] Starting new tools node...                   
+[36mINFO[0m[0002] Starting node 'k3d-mesure-ref-tools'         
+[36mINFO[0m[0003] Starting cluster 'mesure-ref'                
+[36mINFO[0m[0003] Starting servers...                          
+[36mINFO[0m[0004] Starting node 'k3d-mesure-ref-server-0'      
+[36mINFO[0m[0011] All agents already running.                  
+[36mINFO[0m[0011] Starting helpers...                          
+[36mINFO[0m[0011] Starting node 'k3d-mesure-ref-serverlb'      
+[36mINFO[0m[0017] Injecting records for hostAliases (incl. host.k3d.internal) and for 3 network members into CoreDNS configmap... 
+[36mINFO[0m[0020] Cluster 'mesure-ref' created successfully!   
+[36mINFO[0m[0020] You can now use it like this:                
+kubectl cluster-info
+attente 90 s pour metrics-server...
+## kubectl config view --minify (serveur)
+https://127.0.0.1:6550
+
+## kubectl get pods -A
+NAMESPACE     NAME                                      READY   STATUS      RESTARTS   AGE
+kube-system   coredns-8db54c48d-f6xw2                   1/1     Running     0          93s
+kube-system   helm-install-traefik-crd-7lb6r            0/1     Completed   0          90s
+kube-system   helm-install-traefik-jhpx8                0/1     Completed   2          90s
+kube-system   local-path-provisioner-5d9d9885bc-wnc8m   1/1     Running     0          93s
+kube-system   metrics-server-786d997795-r4vfc           1/1     Running     0          93s
+kube-system   svclb-traefik-5ec58101-jsfcg              2/2     Running     0          43s
+kube-system   traefik-9bcdbbd9-fbp85                    1/1     Running     0          43s
+## kubectl top node
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-mesure-ref-server-0   266m         3%       702Mi           8%          
+## kubectl top pods -A
+NAMESPACE     NAME                                      CPU(cores)   MEMORY(bytes)   
+kube-system   coredns-8db54c48d-f6xw2                   5m           11Mi            
+kube-system   local-path-provisioner-5d9d9885bc-wnc8m   1m           7Mi             
+kube-system   metrics-server-786d997795-r4vfc           13m          17Mi            
+kube-system   svclb-traefik-5ec58101-jsfcg              11m          0Mi             
+kube-system   traefik-9bcdbbd9-fbp85                    69m          18Mi            
+## docker stats --no-stream
+NAME                      MEM USAGE / LIMIT     CPU %
+k3d-mesure-ref-tools      2.652MiB / 7.678GiB   0.01%
+k3d-mesure-ref-serverlb   10.07MiB / 7.678GiB   0.00%
+k3d-mesure-ref-server-0   699.7MiB / 7.678GiB   27.13%
+RAM Windows libre: 2,9 Go / 15,85 Go
+vmmemWSL (VM Docker) : 2979 Mo
+## wsl -d docker-desktop free -m
+              total        used        free      shared  buff/cache   available
+Mem:           7862        1197        4570           4        2095        6472
+Swap:          2048           0        2048
+
+### C bis. k3d cluster delete mesure-ref (11:16:35)
+[36mINFO[0m[0000] Deleting cluster 'mesure-ref'                
+[36mINFO[0m[0003] Deleting cluster network 'k3d-mesure-ref'    
+[36mINFO[0m[0003] Deleting 1 attached volumes...               
+[36mINFO[0m[0003] Removing cluster details from default kubeconfig... 
+[36mINFO[0m[0003] Removing standalone kubeconfig file (if there is one)... 
+[36mINFO[0m[0003] Successfully deleted cluster mesure-ref!     
+
+### D. Après suppression
+RAM Windows libre: 3,82 Go / 15,85 Go
+vmmemWSL (VM Docker) : 1637 Mo
+## wsl -d docker-desktop free -m
+              total        used        free      shared  buff/cache   available
+Mem:           7862         577        6299           4         986        7119
+Swap:          2048           0        2048

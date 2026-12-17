@@ -1,0 +1,61 @@
+﻿# Installations phase 0 - 2026-12-17 11:04:00 +01:00
+
+## winget install --id Microsoft.DotNet.SDK.10 --exact --silent --accept-package-agreements --accept-source-agreements  (11:04:00)
+Trouvé Microsoft .NET SDK 10.0 [Microsoft.DotNet.SDK.10] Version 10.0.405
+La licence d’utilisation de cette application vous est octroyée par son propriétaire.
+Microsoft n’est pas responsable des paquets tiers et n’accorde pas de licences à ceux-ci.
+Téléchargement en cours https://download.microsoft.com/download/d871daa4-5ee4-453a-b150-5375c0598960/2545a28a-0af9-4340-b2a6-b48af4523d7e/dotnet-sdk-10.0.405-win-x64.exe
+Le code de hachage de l’installation a été vérifié avec succès
+Démarrage du package d’installation... Merci de patienter.
+Installé correctement
+exit code: 0
+
+## winget install --id k3d.k3d --exact --silent --accept-package-agreements --accept-source-agreements  (11:06:05)
+Trouvé k3d [k3d.k3d] Version 5.9.0
+La licence d’utilisation de cette application vous est octroyée par son propriétaire.
+Microsoft n’est pas responsable des paquets tiers et n’accorde pas de licences à ceux-ci.
+Téléchargement en cours https://github.com/k3d-io/k3d/releases/download/v5.9.0/k3d-windows-amd64.exe
+Le code de hachage de l’installation a été vérifié avec succès
+Démarrage du package d’installation... Merci de patienter.
+Variable d’environnement de chemin modifiée ; redémarrez votre interpréteur de commandes pour utiliser la nouvelle valeur.
+Alias de ligne de commande ajouté : "k3d"
+Installé correctement
+exit code: 0
+
+## winget install --id GrafanaLabs.k6 --exact --silent --accept-package-agreements --accept-source-agreements  (11:06:13)
+Trouvé k6 [GrafanaLabs.k6] Version 2.4.0
+La licence d’utilisation de cette application vous est octroyée par son propriétaire.
+Microsoft n’est pas responsable des paquets tiers et n’accorde pas de licences à ceux-ci.
+Téléchargement en cours https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-windows-amd64.msi
+Le code de hachage de l’installation a été vérifié avec succès
+Démarrage du package d’installation... Merci de patienter.
+Installé correctement
+exit code: 0
+
+## winget install --id OpenJS.NodeJS.LTS --exact --silent --accept-package-agreements --accept-source-agreements  (11:06:32)
+Trouvé Node.js (LTS) [OpenJS.NodeJS.LTS] Version 26.15.0
+La licence d’utilisation de cette application vous est octroyée par son propriétaire.
+Microsoft n’est pas responsable des paquets tiers et n’accorde pas de licences à ceux-ci.
+Téléchargement en cours https://nodejs.org/dist/v26.15.0/node-v26.15.0-x64.msi
+Le code de hachage de l’installation a été vérifié avec succès
+Démarrage du package d’installation... Merci de patienter.
+Le programme d’installation demande à s’exécuter en tant qu’administrateur. Attendez-vous à une invite.
+Installé correctement
+exit code: 0
+
+## node --version ; npm install -g @angular/cli@22  (11:08:05)
+node: v26.15.0
+
+added 11 packages, removed 201 packages, and changed 88 packages in 46s
+node.exe : npm notice
+Au caractère Ligne:1 : 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+exit code: 0
