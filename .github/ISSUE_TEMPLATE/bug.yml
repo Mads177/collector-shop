@@ -1,0 +1,33 @@
+name: Bug
+description: Comportement incorrect (une faille de sécurité exploitable passe par un avis privé, pas par une issue)
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: constat
+    attributes:
+      label: Constat
+    validations:
+      required: true
+  - type: textarea
+    id: reproduire
+    attributes:
+      label: Étapes pour reproduire
+    validations:
+      required: true
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Résultat attendu
+    validations:
+      required: true
+  - type: textarea
+    id: environnement
+    attributes:
+      label: Environnement (version, commit)
+  - type: textarea
+    id: dod
+    attributes:
+      label: Définition de « terminé »
+      value: |
+        - [ ] Test de non-régression qui échouait avant la correction et passe après
+        - [ ] Pipeline vert

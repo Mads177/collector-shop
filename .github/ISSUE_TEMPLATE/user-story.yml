@@ -1,0 +1,36 @@
+name: User story
+description: Besoin utilisateur repris exactement du backlog
+title: "US-XX : "
+labels: ["type:user-story"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      description: "En tant que … je veux … afin de …"
+    validations:
+      required: true
+  - type: textarea
+    id: criteres
+    attributes:
+      label: Critères d'acceptation
+      description: Format « Étant donné / Quand / Alors », un critère par case.
+      value: |
+        - [ ] **CA1** — Étant donné … Quand … Alors …
+        - [ ] **CA2** — Étant donné … Quand … Alors …
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Tests qui prouvent les critères
+      description: Nom ou chemin du test d'acceptation pour chaque critère.
+  - type: textarea
+    id: dod
+    attributes:
+      label: Définition de « terminé »
+      value: |
+        - [ ] Critères couverts par des tests automatisés qui passent
+        - [ ] Pipeline vert
+        - [ ] Sécurité vérifiée côté serveur (authentification, autorisations, validation des entrées)
+        - [ ] Documentation et fiche de compréhension à jour

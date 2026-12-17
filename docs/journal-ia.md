@@ -8,5 +8,6 @@ Règle de l'école retenue : l'IA peut écrire un **premier jet** des textes ; j
 | 2026-12-17 | Lecture du sujet et cadrage | Synthèse des consignes, du contexte et de la grille ; liste des risques ; plan de la phase 0 | Choix : dépôt public `collector-shop`, dossier Word réalisé, premier jet IA autorisé, pas de calendrier imposé |
 | 2026-12-17 | Vérification des versions | Recherche sur les sources officielles, rédaction de `docs/versions.md` | Validation des versions et des installations |
 | 2026-12-17 | Installation et mesure mémoire | Installation par winget (.NET 10, k3d, k6, Node 26, Angular CLI 22), mesure d'un cluster k3d vide, diagnostic de l'échec `kubectl` (`host.docker.internal`) | — (à compléter après relecture) |
+| 2026-12-17 | Organisation et structure | Étiquettes, 9 jalons, tableau Projects, modèles d'issues et de PR, arborescence, `CLAUDE.md`, 5 sous-agents, suivi de grille, fiche de compréhension | — (à compléter après relecture) |
 | 2026-12-17 | Réglages et licence | Application des réglages GitHub (règle sur `main`, squash, Dependabot, secrets, signalement privé), ajout de la licence | Choix de la licence MIT ; retrait de la mention IA du README ; PR courtes sans mention IA |
 | 2026-12-17 | Initialisation du dépôt | Rédaction de README, SECURITY, CONTRIBUTING, CHANGELOG, `.gitignore`, `.gitattributes` | — (à compléter après relecture) |

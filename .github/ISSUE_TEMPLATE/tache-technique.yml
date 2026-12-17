@@ -1,0 +1,32 @@
+name: Tâche technique
+description: Travail technique sans valeur directe pour l'utilisateur (infrastructure, pipeline, documentation…)
+labels: ["type:tache"]
+body:
+  - type: textarea
+    id: contexte
+    attributes:
+      label: Contexte
+    validations:
+      required: true
+  - type: textarea
+    id: objectif
+    attributes:
+      label: Objectif
+    validations:
+      required: true
+  - type: textarea
+    id: criteres
+    attributes:
+      label: Critères d'acceptation
+      value: |
+        - [ ] …
+    validations:
+      required: true
+  - type: textarea
+    id: dod
+    attributes:
+      label: Définition de « terminé »
+      value: |
+        - [ ] Résultat vérifié par une exécution réelle, preuve dans `preuves/`
+        - [ ] Pipeline vert
+        - [ ] Documentation à jour

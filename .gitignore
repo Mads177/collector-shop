@@ -42,5 +42,6 @@ test-results/
 Thumbs.db
 .DS_Store
 
-# --- Claude Code : réglages locaux ---
+# --- Claude Code : réglages locaux et transcription de la grille CESI ---
 .claude/settings.local.json
+.claude/grille-locale.md

@@ -1,0 +1,47 @@
+# CLAUDE.md — règles du projet Collector.shop
+
+Projet individuel d'évaluation CESI MAALSI « Superviser et assurer le développement des applications logicielles ».
+POC de Collector.shop. Soutenance : 22/03/2027, 20 min + 15 min, devant des spécialistes du développement.
+Objectif : note A (moyenne ≥ 4,6/5). La grille note 5, 4, 2 ou 1 : pas de 3.
+
+Le prompt complet est dans `PROMPT_COLLECTOR.md` (local, non publié). Les documents du CESI (consignes, contexte, grille) font autorité sur le prompt et ne sont **jamais** publiés.
+
+## Règles non négociables
+
+1. **Rien d'inventé.** Toute mesure, capture, difficulté ou résultat vient d'une exécution réelle, avec sa preuve datée dans `preuves/` (commande, date, sortie brute). Sinon : « à mesurer ».
+2. **Validation à chaque étape.** Fin de phase : bilan d'une page (fait + preuves, incertain, note du `jury`, 3 questions de compréhension, décisions attendues), puis attendre un accord explicite.
+3. **Tout doit être explicable** par l'utilisatrice : pour chaque choix, pourquoi, alternatives, limites. Sinon on simplifie.
+4. **Simplicité d'abord.** Chaque brique répond à une exigence du sujet ou à un critère de la grille.
+5. **Réel et cible séparés** dans tous les schémas et documents (fait dans le POC / prévu en production).
+6. **Français, phrases courtes**, terme technique défini à sa première apparition. Documents pour le jury : vocabulaire technique précis.
+7. **Versions vérifiées** sur la documentation officielle avant adoption (version, support, licence, gratuité). Voir `docs/versions.md`.
+8. **Actions sensibles** : demander avant de publier, supprimer, modifier Windows, créer le dépôt, changer ses réglages ou sa visibilité, fusionner, publier une version. Aucun secret dans Git ; masquer jetons et données personnelles dans `preuves/`.
+
+## Rôle de l'IA
+
+- L'IA réalise le maximum (code, infrastructure, tests, mesures, schémas, diaporama) ; l'utilisatrice relit, teste, modifie et décide.
+- Textes du dossier et de l'oral : l'IA écrit un **premier jet**, l'utilisatrice réécrit.
+- Après chaque lot : une fiche simple dans `docs/comprendre/` (rôle des fichiers, pourquoi, questions possibles du jury).
+- Tenir `docs/journal-ia.md` à jour (date, tâche, apport de l'IA, décision humaine).
+- Architecture, périmètre et arbitrages ne se délèguent pas aux sous-agents.
+
+## Git et GitHub
+
+- `main` toujours déployable, protégée : pull request obligatoire, fusion en squash, push forcé interdit. **C'est l'utilisatrice qui fusionne.**
+- Une issue par user story, tâche, expérimentation, bug ou remédiation ; une branche courte par issue (`feat/12-depot-article`) ; une PR par issue avec `Closes #12`.
+- Commits Conventional Commits (`feat`, `fix`, `test`, `docs`, `ci`, `chore`), petits et cohérents.
+- **Descriptions de PR courtes, sans mention « généré par Claude ».**
+- Deux issues « En cours » au maximum sur le tableau Projects.
+- Faille exploitable : avis de sécurité privé, jamais d'issue publique détaillée.
+- Actions GitHub fixées par **SHA complet** (incident trivy-action, mars 2026). Droits minimaux du pipeline.
+- Historique authentique : pas de dates modifiées, de faux contributeurs ni de fausses relectures.
+
+## Environnement
+
+- Windows 11, 16 Go de RAM ; Docker Desktop (VM limitée à ~7,7 Go).
+- Créer les clusters k3d avec `--api-port 127.0.0.1:<port>` : `host.docker.internal` pointe vers l'IP Wi-Fi et l'API devient injoignable (voir `preuves/phase-0/03-memoire-reference.txt`).
+- Mesurer la mémoire à chaque nouvelle brique ; au-delà d'environ 10 Go au total, proposer un allègement avant de continuer.
+
+## Arborescence
+
+`src/` (frontend, catalog-api, moderation-worker, notification-api) · `tests/` (acceptance, load) · `deploy/` · `experimentations/` · `docs/` (adr, comprendre, experimentations, schemas, versions.md, suivi-grille.md, journal-ia.md) · `preuves/`.
