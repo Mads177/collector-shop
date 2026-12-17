@@ -1,0 +1,32 @@
+name: Expérimentation
+description: Test d'une technologie en bac à sable avant le développement
+title: "EXP : "
+labels: ["type:experimentation"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question posée
+    validations:
+      required: true
+  - type: textarea
+    id: hypothese
+    attributes:
+      label: Hypothèse et critère de réussite
+      description: Fixés avant l'expérimentation.
+    validations:
+      required: true
+  - type: textarea
+    id: environnement
+    attributes:
+      label: Environnement et versions
+  - type: textarea
+    id: criteres
+    attributes:
+      label: Critères d'acceptation
+      value: |
+        - [ ] Étapes reproductibles rejouées sur un cluster neuf
+        - [ ] Résultats et preuves dans `preuves/`
+        - [ ] Difficultés et limites décrites
+        - [ ] Décision (adopter / rejeter) justifiée
+        - [ ] Synthèse dans `docs/experimentations/`
