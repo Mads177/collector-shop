@@ -5,7 +5,7 @@ Projet individuel réalisé dans le cadre de l'évaluation CESI MAALSI « Superv
 
 > **Statut : phase 0 (cadrage).** Aucun code applicatif pour l'instant.
 
-## Parcours démontré
+## Parcours visé par le POC
 
 Un vendeur dépose un article → contrôle automatique asynchrone (champs, photo, absence d'email/téléphone, prix cohérent) → publication, refus motivé ou « à vérifier » → affichage dans le catalogue public → notification des acheteurs intéressés.
 

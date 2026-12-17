@@ -44,4 +44,4 @@ Le prompt complet est dans `PROMPT_COLLECTOR.md` (local, non publié). Les docum
 
 ## Arborescence
 
-`src/` (frontend, catalog-api, moderation-worker, notification-api) · `tests/` (acceptance, load) · `deploy/` · `experimentations/` · `docs/` (adr, comprendre, experimentations, schemas, versions.md, suivi-grille.md, journal-ia.md) · `preuves/`.
+`src/` (frontend, catalog-api, moderation-worker, notification-api) · `tests/` (acceptance, load) · `deploy/` · `experimentations/` · `docs/` (adr, comprendre, experimentations, schemas, qualite, securite, competences, versions.md, suivi-grille.md, journal-ia.md) · `preuves/` · `livrables/` (dossier, diaporama).

@@ -22,5 +22,12 @@ Statuts : ⬜ non commencé · 🟨 en cours · ✅ prouvé · ❌ bloqué.
 | Élément | Sert les critères | Preuve |
 |---|---|---|
 | Outils installés et versions vérifiées | 1, 2 | `docs/versions.md`, `preuves/phase-0/01-installations.txt`, `02-versions-installees.txt` |
-| Mesure mémoire de référence (cluster k3d vide ≈ 700 Mo) et difficulté `host.docker.internal` | 1, 5 | `preuves/phase-0/03-memoire-reference.txt` |
-| Dépôt protégé : PR obligatoire, squash, push forcé interdit, Dependabot, détection et blocage des secrets, signalement privé | 4, 8 | réglages GitHub (ruleset `protection-main`) |
+| Mesure mémoire de référence : nœud k3s vide 702 Mi ; VM Docker 578 → 2 979 Mo ; RAM libre Windows 4,04 → 2,9 Go | 1, 5 | `preuves/phase-0/03-memoire-reference.txt` |
+| Difficulté `host.docker.internal` diagnostiquée et corrigée | 1 | `preuves/phase-0/03-memoire-reference.txt`, `04-preuves-complementaires.txt` |
+| Dépôt protégé : PR obligatoire, squash, push forcé interdit, Dependabot, détection et blocage des secrets, signalement privé | 4, 8 | `preuves/phase-0/05-ruleset-main.json`, `06-reglages-depot.json` |
+
+## Écarts connus
+
+- Commit de fusion `efd3ec0` : PR #1 fusionnée à 11:25, ruleset « squash seul » créé à 11:29 (`05-ruleset-main.json`, champ `created_at`).
+- PR #2 et #3 fusionnées sans issue : issues créées ensuite pour rétablir la traçabilité.
+- Ce tableau résume les attendus de la grille avec nos mots ; le texte officiel n'est pas publié.

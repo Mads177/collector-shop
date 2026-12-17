@@ -1,7 +1,7 @@
 # --- Documents du CESI : jamais publiés ---
 *.pdf
 *.xlsx
-!docs/**/*.pdf
+/*.docx
 PROMPT_COLLECTOR.md
 
 # --- Secrets ---
