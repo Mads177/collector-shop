@@ -29,6 +29,6 @@ Versions et sources : [docs/versions.md](docs/versions.md).
 
 *À compléter en phase 4 : prérequis, démarrage en une commande, comptes de démonstration, tests, dépannage, arrêt.*
 
-## Usage de l'IA
+## Licence
 
-Ce projet est réalisé avec l'assistance de Claude Code (Anthropic). Chaque apport de l'IA et chaque décision humaine sont tracés dans [docs/journal-ia.md](docs/journal-ia.md).
+[MIT](LICENSE)
