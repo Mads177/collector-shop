@@ -1,0 +1,48 @@
+%% CI/CD - processus détaillé. Trait plein : POC. Trait pointillé : cible.
+%%{init: {'theme':'base','flowchart':{'wrappingWidth':340},'themeVariables':{'edgeLabelBackground':'#ffffff','fontFamily':'Arial','fontSize':'18px','lineColor':'#12262b'}}}%%
+flowchart TB
+    subgraph S1["Poste du développeur - POC"]
+        direction LR
+        A1["Branche courte<br/>liée à une issue"] --> A2["Code et<br/>tests unitaires"] --> A3["git push<br/>secrets bloqués par GitHub"]
+    end
+
+    subgraph S2["Pull request - POC - chaque étape bloque la fusion"]
+        direction LR
+        B1["1. Format et<br/>compilation"] --> B2["2. Tests unitaires<br/>et couverture"] --> B3["3. Tests<br/>d'intégration"] --> B4["4. Contrôle qualité<br/>SonarQube Cloud"]
+        B1 --> B5["5. Secrets, code,<br/>dépendances<br/>Gitleaks, CodeQL, Trivy"]
+        B4 --> B6["6. Image, SBOM<br/>et scan Trivy"]
+        B5 --> B6
+        B6 --> B7["7. Cluster k3d<br/>temporaire"] --> B8["8. Acceptation<br/>et accessibilité<br/>Playwright"]
+    end
+
+    G1{"Tout est vert<br/>et relu ?"}
+
+    subgraph S3["Branche main - POC"]
+        direction LR
+        C1["Étapes 1 à 6<br/>rejouées"] --> C2["9. Publication dans GHCR<br/>image nommée par<br/>le SHA du commit"] --> C3["10. Déploiement k3d<br/>de l'image publiée"] --> C4["11. Acceptation<br/>et accessibilité"] -- "déclenchement<br/>manuel" --> C5["12. Version vX.Y.Z<br/>même image, sans<br/>reconstruction"]
+        C4 -- "échec d'une étape" --> C6(["Pas de version :<br/>nouvelle pull request"])
+    end
+
+    subgraph S4["Préproduction et production - CIBLE"]
+        direction LR
+        D1["13. Déploiement en<br/>préproduction"] --> D2["14. Tests de fumée<br/>et de charge, ZAP"] --> D3{"15. Approbation<br/>manuelle ?"}
+        D3 -- "oui" --> D4["16. Déploiement<br/>progressif<br/>en production"] --> D5{"17. Sondes et<br/>erreurs correctes ?"}
+        D3 -- "non" --> D8(["Version<br/>non livrée"])
+        D5 -- "oui" --> D6["18. Surveillance<br/>et alertes"]
+        D5 -- "non" --> D7["Retour arrière :<br/>image précédente"]
+    end
+
+    S1 --> S2
+    S2 --> G1
+    G1 -- "non" --> FIX(["Correction, git push,<br/>retour à l'étape 1"])
+    G1 -- "oui : fusion squash" --> S3
+    S3 --> S4
+
+    classDef poc fill:#dcebe8,stroke:#14505c,stroke-width:2px,color:#12262b
+    classDef cible fill:#fff3df,stroke:#a3420f,stroke-width:2px,stroke-dasharray:6 4,color:#12262b
+    class A1,A2,A3,B1,B2,B3,B4,B5,B6,B7,B8,G1,FIX,C1,C2,C3,C4,C5,C6 poc
+    class D1,D2,D3,D4,D5,D6,D7,D8 cible
+    style S1 fill:#ffffff,stroke:#9db5b2
+    style S2 fill:#ffffff,stroke:#9db5b2
+    style S3 fill:#ffffff,stroke:#9db5b2
+    style S4 fill:#ffffff,stroke:#9db5b2
