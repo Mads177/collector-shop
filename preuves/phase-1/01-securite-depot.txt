@@ -1,0 +1,15 @@
+# Réglages de sécurité du dépôt, relus par l'API GitHub
+Date : 2026-12-23 11:32:56 +0100
+
+> gh api repos/Mads177/collector-shop/private-vulnerability-reporting
+{"enabled":true}
+
+> gh api -i repos/Mads177/collector-shop/vulnerability-alerts   (204 = alertes Dependabot actives)
+HTTP/2.0 204 No Content
+
+> gh api repos/Mads177/collector-shop/automated-security-fixes
+{"enabled":true,"paused":false}
+
+> gh api repos/Mads177/collector-shop --jq .security_and_analysis
+{"dependabot_security_updates":{"status":"enabled"},"secret_scanning":{"status":"enabled"},"secret_scanning_non_provider_patterns":{"status":"disabled"},"secret_scanning_push_protection":{"status":"enabled"},"secret_scanning_validity_checks":{"status":"disabled"}}
+
