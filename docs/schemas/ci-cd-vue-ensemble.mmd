@@ -1,0 +1,27 @@
+%% CI/CD - vue d'ensemble pour projection
+%%{init: {'theme':'base','flowchart':{'wrappingWidth':340},'themeVariables':{'edgeLabelBackground':'#ffffff','fontFamily':'Arial','fontSize':'18px','lineColor':'#12262b'}}}%%
+flowchart TB
+    subgraph V1["Intégration continue - POC"]
+        direction LR
+        DEV["Développeur<br/>branche courte"] --> PR["Pull request"] --> CTRL{"Contrôles<br/>automatiques"}
+        CTRL -- "échec" --> DEV
+        CTRL -- "vert + relecture" --> MAIN["Fusion<br/>sur main"]
+    end
+    subgraph V2["Livraison continue - POC"]
+        direction LR
+        IMG["Image publiée<br/>identifiée par le commit"] --> K3D["Cluster k3d temporaire<br/>tests d'acceptation"] --> VER["Version<br/>vX.Y.Z"]
+    end
+    subgraph V3["Mise en production - CIBLE"]
+        direction LR
+        STG["Préproduction"] --> OK{"Approbation<br/>manuelle"} -- "oui" --> PROD["Production"] -. "erreurs" .-> RB["Retour à<br/>l'image précédente"]
+        OK -- "non" --> NO["Version<br/>non livrée"]
+    end
+    V1 --> V2 --> V3
+
+    classDef poc fill:#dcebe8,stroke:#14505c,stroke-width:2px,color:#12262b
+    classDef cible fill:#fff3df,stroke:#a3420f,stroke-width:2px,stroke-dasharray:6 4,color:#12262b
+    class DEV,PR,CTRL,MAIN,IMG,K3D,VER poc
+    class STG,OK,PROD,RB,NO cible
+    style V1 fill:#ffffff,stroke:#9db5b2
+    style V2 fill:#ffffff,stroke:#9db5b2
+    style V3 fill:#ffffff,stroke:#9db5b2
