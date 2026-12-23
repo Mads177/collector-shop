@@ -3,7 +3,15 @@
 Prototype (POC) de Collector.shop, place de marché d'objets de collection entre particuliers.
 Projet individuel réalisé dans le cadre de l'évaluation CESI MAALSI « Superviser et assurer le développement des applications logicielles ».
 
-> **Statut : phase 0 (cadrage).** Aucun code applicatif pour l'instant.
+> **Statut : phase 1 (processus de développement).** Aucun code applicatif pour l'instant.
+
+## Processus de développement
+
+- [Indicateurs de qualité](docs/qualite/indicateurs.md)
+- [Politique de tests](docs/qualite/politique-de-tests.md)
+- [Processus CI/CD](docs/qualite/processus-ci-cd.md)
+- [Cycle DevSecOps](docs/securite/cycle-devsecops.md)
+- [Compétences](docs/competences/cartographie.md) et [action de formation](docs/competences/action-de-formation-kubernetes.md)
 
 ## Parcours visé par le POC
 

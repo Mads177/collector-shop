@@ -1,6 +1,6 @@
 # Versions retenues — vérification du 17/12/2026
 
-Règle : version stable, encore supportée le jour de la soutenance (22/03/2027), licence libre, gratuite pour un dépôt public.
+Règle : version stable, encore supportée le jour de la soutenance (22/03/2027), licence libre, gratuite pour un dépôt public. Deux exceptions assumées, gratuites pour notre usage : Docker Desktop et le moteur CodeQL ne sont pas libres.
 Chaque version sera **figée** (numéro exact ou empreinte) au moment de l'installation, puis confirmée par une commande dans `preuves/`.
 
 | Brique | Version retenue | Support | Licence | Source (consultée le 17/12/2026) |
@@ -21,6 +21,25 @@ Chaque version sera **figée** (numéro exact ou empreinte) au moment de l'insta
 | Helm | 4.3.1 | branche courante | Apache-2.0 | `helm version` (preuve `02`) |
 | Docker Desktop | 4.50.0 (moteur 28.5.1) ; VM limitée à 7,7 Go | gratuit pour l'usage personnel et éducatif | licence Docker | preuve `04` |
 
+## Outils de test et d'analyse — vérification du 23/12/2026
+
+Dernières versions publiées sur GitHub. Elles seront figées et confirmées à l'installation (phases 4 et 5).
+
+| Outil | Version | Licence | Source |
+|---|---|---|---|
+| xUnit | v3 4.0.4 | Apache-2.0 | [xunit](https://github.com/xunit/xunit/releases) |
+| Coverlet | 10.1.1 (paquet `coverlet.MTP` avec Microsoft Testing Platform) | MIT | [coverlet](https://github.com/coverlet-coverage/coverlet) |
+| Testcontainers .NET | 4.17.0 | MIT | [testcontainers-dotnet](https://github.com/testcontainers/testcontainers-dotnet/releases) |
+| Vitest | 5.1.2 ; compatibilité avec Angular 22 à confirmer en phase 4 | MIT | [vitest](https://github.com/vitest-dev/vitest/releases) |
+| Playwright | 1.66.1 | Apache-2.0 | [playwright](https://github.com/microsoft/playwright/releases) |
+| axe-core | 4.14.1 | MPL-2.0 | [axe-core](https://github.com/dequelabs/axe-core/releases) |
+| Gitleaks | 8.30.1 | MIT | [gitleaks](https://github.com/gitleaks/gitleaks/releases) |
+| ZAP | 2.17.1 | Apache-2.0 | [zaproxy](https://github.com/zaproxy/zaproxy/releases) |
+| CodeQL | bundle 2.27.7 ; gratuit pour un dépôt public | action MIT, moteur sous conditions GitHub | [codeql-action](https://github.com/github/codeql-action/releases) |
+| Stryker.NET (cible) | 5.2.0 | Apache-2.0 | [stryker-net](https://github.com/stryker-mutator/stryker-net/releases) |
+
+SonarQube Cloud : l'offre « OSS », gratuite pour les dépôts publics, permet aussi des contrôles qualité personnalisés ; l'offre « Free » ne le permet pas ([offres](https://docs.sonarsource.com/sonarqube-cloud/administering-sonarcloud/managing-subscription/subscription-plans)).
+
 ## Faits du prompt vérifiés
 
 - **Retrait d'ingress-nginx** : annoncé en novembre 2025, effectif en mars 2026 (plus de correctifs de sécurité). Confirmé : [kubernetes.io](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/), [déclaration du 29/01/2026](https://www.kubernetes.io/blog/2026/01/29/ingress-nginx-statement/).
@@ -35,7 +54,7 @@ Chaque version sera **figée** (numéro exact ou empreinte) au moment de l'insta
 | Détection de secrets | gratuite sur dépôt public | [Security features](https://docs.github.com/en/code-security/getting-started/github-security-features) |
 | Blocage des secrets à l'envoi (push protection) | **activé** le 17/12/2026 (preuve `06-reglages-depot.json`) | [Managing security settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-security-and-analysis-settings-for-your-repository) |
 | Student Pack | GitHub Pro gratuit pendant les études | [education.github.com/pack](https://education.github.com/pack) |
-| SonarQube Cloud | projets publics illimités sur l'offre gratuite | [Subscription plans](https://docs.sonarsource.com/sonarqube-cloud/administering-sonarcloud/managing-subscription/subscription-plans) |
+| SonarQube Cloud | projets publics illimités ; offre visée : « OSS », gratuite | [Subscription plans](https://docs.sonarsource.com/sonarqube-cloud/administering-sonarcloud/managing-subscription/subscription-plans) |
 
 ## Écarts avec le PC actuel
 
