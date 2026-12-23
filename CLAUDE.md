@@ -24,6 +24,8 @@ Le prompt complet est dans `PROMPT_COLLECTOR.md` (local, non publié). Les docum
 - Après chaque lot : une fiche simple dans `docs/comprendre/` (rôle des fichiers, pourquoi, questions possibles du jury).
 - Tenir `docs/journal-ia.md` à jour (date, tâche, apport de l'IA, décision humaine).
 - Architecture, périmètre et arbitrages ne se délèguent pas aux sous-agents.
+- **Bilans et remarques de chaque phase** (jury compris) : ajoutés au deck de suivi unique (slides Claude), à chaque fin de phase.
+- **Tous les schémas en Mermaid**, sources dans `docs/schemas/`.
 
 ## Git et GitHub
 
