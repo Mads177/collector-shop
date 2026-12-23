@@ -5,11 +5,11 @@ Chaque version sera **figée** (numéro exact ou empreinte) au moment de l'insta
 
 | Brique | Version retenue | Support | Licence | Source (consultée le 17/12/2026) |
 |---|---|---|---|---|
-| SDK .NET | 10.0 LTS, correctif 10.0.16 (8/12/2026) | jusqu'à nov. 2028 | MIT | [Blog .NET, déc. 2026](https://devblogs.microsoft.com/dotnet/dotnet-and-dotnet-framework-december-2026-servicing-updates/), [Politique de support](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) |
+| SDK .NET | SDK 10.0.405, runtime 10.0.16 (8/12/2026) — installés, preuve `04` | jusqu'à nov. 2028. NB : .NET 11 (STS, nov. 2026) est aussi supporté 24 mois ; choix de la LTS pour la maturité de l'écosystème | MIT | [Blog .NET, déc. 2026](https://devblogs.microsoft.com/dotnet/dotnet-and-dotnet-framework-december-2026-servicing-updates/), [Politique de support](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) |
 | Angular | 22.x (version active) | actif jusqu'à ~juin 2027 | MIT | [angular.dev/reference/releases](https://angular.dev/reference/releases), [versions](https://angular.dev/reference/versions) |
 | Node.js | 26 LTS (26.15.0, paquet winget `OpenJS.NodeJS.LTS`) ; compatible Angular 22 (`^26.0.0`) | LTS active (24 et 22 sont en maintenance) | MIT | [nodejs.org releases](https://nodejs.org/en/about/previous-releases), [compatibilité Angular](https://angular.dev/reference/versions) |
-| k3d / k3s | k3d 5.9.0, k3s 1.35.x | à confirmer par `k3d version` | MIT / Apache-2.0 | [k3d releases](https://github.com/k3d-io/k3d/releases), [k3s 1.35](https://docs.k3s.io/blog/2026/01/15/K3s-1.35-release) |
-| Traefik, metrics-server | inclus dans k3s 1.35 (Traefik 3.5.x, metrics-server 0.8.0) | suit k3s | MIT / Apache-2.0 | [k3s 1.35](https://docs.k3s.io/blog/2026/01/15/K3s-1.35-release) |
+| k3d / k3s | k3d 5.9.0, k3s v1.35.5-k3s1 (confirmé, preuve `02`) | suit k3s 1.35 | MIT / Apache-2.0 | [k3d releases](https://github.com/k3d-io/k3d/releases), [k3s 1.35](https://docs.k3s.io/blog/2026/01/15/K3s-1.35-release) |
+| Traefik, metrics-server | inclus dans k3s 1.35 (annoncés : Traefik 3.5.x, metrics-server 0.8.0) ; présence constatée (preuve `03`), versions exactes à relever en phase 3 | suit k3s | MIT / Apache-2.0 | [k3s 1.35](https://docs.k3s.io/blog/2026/01/15/K3s-1.35-release) |
 | cert-manager | 1.21 (ou 1.22 si publiée) | jusqu'à la 1.23 | Apache-2.0 | [cert-manager releases](https://cert-manager.io/docs/releases/) |
 | Keycloak | 26.8.3 (15/12/2026) | branche courante | Apache-2.0 | [GitHub Keycloak](https://github.com/keycloak/keycloak/releases), [Téléchargements](https://www.keycloak.org/downloads) |
 | RabbitMQ | 4.4.x | communauté jusqu'au 31/07/2027 | MPL-2.0 | [Release information](https://www.rabbitmq.com/release-information) |
@@ -17,6 +17,9 @@ Chaque version sera **figée** (numéro exact ou empreinte) au moment de l'insta
 | Prometheus + Grafana | chart kube-prometheus-stack 96.3.1, configuration allégée | branche courante | Apache-2.0 / AGPL-3.0 | [Artifact Hub](https://artifacthub.io/packages/helm/prometheus-community/kube-prometheus-stack) |
 | k6 | 2.4.0 | branche courante | AGPL-3.0 (usage local : sans contrainte) | [k6 releases](https://github.com/grafana/k6/releases) |
 | Trivy | 0.77.0 ; action fixée par SHA | branche courante | Apache-2.0 | [Trivy releases](https://github.com/aquasecurity/trivy/releases) |
+| kubectl | 1.34.1 (fourni par Docker Desktop) | écart d'une version mineure avec k3s 1.35 : toléré par la politique Kubernetes (± 1) | Apache-2.0 | [Version skew policy](https://kubernetes.io/releases/version-skew-policy/) |
+| Helm | 4.3.1 | branche courante | Apache-2.0 | `helm version` (preuve `02`) |
+| Docker Desktop | 4.50.0 (moteur 28.5.1) ; VM limitée à 7,7 Go | gratuit pour l'usage personnel et éducatif | licence Docker | preuve `04` |
 
 ## Faits du prompt vérifiés
 
@@ -30,7 +33,7 @@ Chaque version sera **figée** (numéro exact ou empreinte) au moment de l'insta
 |---|---|---|
 | Serveur d'exécution standard Linux | dépôt public : 4 vCPU, 16 Go, minutes illimitées ; dépôt privé : 2 vCPU, 8 Go | [GitHub-hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) |
 | Détection de secrets | gratuite sur dépôt public | [Security features](https://docs.github.com/en/code-security/getting-started/github-security-features) |
-| Blocage des secrets à l'envoi (push protection) | disponible, **à activer** dans les réglages du dépôt | [Managing security settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-security-and-analysis-settings-for-your-repository) |
+| Blocage des secrets à l'envoi (push protection) | **activé** le 17/12/2026 (preuve `06-reglages-depot.json`) | [Managing security settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-security-and-analysis-settings-for-your-repository) |
 | Student Pack | GitHub Pro gratuit pendant les études | [education.github.com/pack](https://education.github.com/pack) |
 | SonarQube Cloud | projets publics illimités sur l'offre gratuite | [Subscription plans](https://docs.sonarsource.com/sonarqube-cloud/administering-sonarcloud/managing-subscription/subscription-plans) |
 
@@ -38,9 +41,9 @@ Chaque version sera **figée** (numéro exact ou empreinte) au moment de l'insta
 
 | Outil | Installé | Requis | Action |
 |---|---|---|---|
-| SDK .NET | 9.0.306 | SDK 10.0.405 (winget `Microsoft.DotNet.SDK.10`) | installer .NET 10 (le 9 peut rester) |
-| Node.js | 22.15.0 | 26 LTS (Angular 22 refuse les Node 22 antérieurs à 22.22.3) | mettre à jour |
-| Angular CLI | 21.2.15 | 22.x | mettre à jour (global npm) |
-| k3d | absent | 5.9.0 | installer |
-| k6 | absent | 2.4.0 | installer |
+| SDK .NET | 9.0.306 | SDK 10.0.405 (winget `Microsoft.DotNet.SDK.10`) | installé (le 9 reste) |
+| Node.js | 22.15.0 | 26 LTS (Angular 22 exige Node `^22.22.3`, `^24.15.0` ou `^26.0.0` — [tableau de compatibilité](https://angular.dev/reference/versions)) | mis à jour : 26.15.0 |
+| Angular CLI | 21.2.15 | 22.x | mis à jour : 22.3.2 |
+| k3d | absent | 5.9.0 | installé |
+| k6 | absent | 2.4.0 | installé |
 | Trivy local | absent | facultatif | non (il tourne dans le pipeline) |

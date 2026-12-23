@@ -1,0 +1,27 @@
+﻿# Preuves complémentaires phase 0 - 2026-12-17 14:07:20 +01:00
+
+## Diagnostic host.docker.internal : Select-String hosts
+# Added by Docker Desktop
+10.x.x.(masqué) host.docker.internal
+10.x.x.(masqué) gateway.docker.internal
+127.0.0.1 kubernetes.docker.internal
+
+## Resolve-DnsName host.docker.internal
+10.x.x.(masqué)
+
+## IP de l'interface Wi-Fi
+10.x.x.(masqué)
+
+## dotnet --list-runtimes
+Microsoft.AspNetCore.App 8.0.21 [C:\Program Files\dotnet\shared\Microsoft.AspNetCore.App]
+Microsoft.AspNetCore.App 9.0.10 [C:\Program Files\dotnet\shared\Microsoft.AspNetCore.App]
+Microsoft.AspNetCore.App 10.0.16 [C:\Program Files\dotnet\shared\Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 8.0.21 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+Microsoft.NETCore.App 9.0.10 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+Microsoft.NETCore.App 10.0.16 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+Microsoft.WindowsDesktop.App 8.0.21 [C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App]
+Microsoft.WindowsDesktop.App 9.0.10 [C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App]
+Microsoft.WindowsDesktop.App 10.0.16 [C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App]
+
+## Docker Desktop (serveur)
+Client 28.5.1 / Serveur 28.5.1 / Docker Desktop 4.50.0 (209931)

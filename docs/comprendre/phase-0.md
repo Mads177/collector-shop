@@ -11,11 +11,11 @@
 | `SECURITY.md` | Comment signaler une faille | Une faille ne se décrit pas dans une issue publique : on passe par un avis privé |
 | `CONTRIBUTING.md` | Règles de travail : issue → branche → PR → squash | Rendre le processus traçable : exigence → issue → code → tests → déploiement |
 | `LICENSE` (MIT) | Droits de réutilisation | Dépôt public : sans licence, personne n'a le droit de réutiliser le code |
-| Ruleset `protection-main` | PR obligatoire, push forcé et suppression interdits, squash seul | `main` reste toujours déployable ; historique linéaire, une PR = un commit |
+| Ruleset `protection-main` | PR obligatoire, push forcé et suppression interdits, squash seul | `main` reste toujours déployable ; une PR = un commit. Exception : la PR #1 a été fusionnée (11:25) **avant** la création du ruleset (11:29), d'où un commit de fusion `efd3ec0` — preuve : `preuves/phase-0/05-ruleset-main.json` |
 | Dependabot | Alerte et propose une mise à jour quand une dépendance a une faille connue (CVE) | Sécurité de la chaîne d'approvisionnement, dès le début |
 | Détection + blocage des secrets | Refuse un `git push` contenant un jeton ou un mot de passe reconnu | Une fuite de secret est souvent irréversible (historique public) |
 | Modèles d'issues et de PR | Structure identique pour chaque demande | Critères d'acceptation et « définition de terminé » toujours présents |
-| Étiquettes, 9 jalons, tableau Projects | Suivi visuel : À faire → En cours → En relecture → Terminé | Le jury peut suivre l'avancement et la traçabilité |
+| Étiquettes, 9 jalons, tableau Projects | Suivi visuel : À faire → En cours → En relecture → Terminé | Traçabilité exigence → issue → code → tests (tableau actuellement privé : à rendre public pour le jury) |
 | `CLAUDE.md` | Règles lues automatiquement par l'IA à chaque session | Garder les mêmes règles d'une session à l'autre |
 | `.claude/agents/` | 5 sous-agents spécialisés (développeur, devops, testeur, auditeur, jury) | Séparer les rôles ; l'auditeur et le jury n'ont pas le droit de modifier les fichiers |
 
@@ -33,12 +33,16 @@
 `kubectl` n'arrivait pas à joindre le premier cluster k3d (délai dépassé).
 - **Cause** : Docker Desktop écrit dans le fichier `hosts` de Windows que `host.docker.internal` = l'IP Wi-Fi du PC. k3d met ce nom dans le kubeconfig ; la connexion via l'interface Wi-Fi échoue.
 - **Correctif** : `k3d cluster create … --api-port 127.0.0.1:6550` → l'API est jointe par la boucle locale.
-- **Preuve** : `preuves/phase-0/03-memoire-reference.txt`.
+- **Preuves** : `preuves/phase-0/03-memoire-reference.txt` (échec puis succès) et `04-preuves-complementaires.txt` (ligne du fichier `hosts`, résolution DNS et IP Wi-Fi identiques).
+
+## Point à préparer : k3d est-il un vrai environnement d'exécution ?
+
+k3d est un orchestrateur du même type que Minikube. L'application n'est pas lancée directement sur le PC : Kubernetes gère le cycle de vie des conteneurs (redémarrage, réplication, autoscaling, réseau). Une fiche de décision (ADR) comparera k3d à un cluster cloud gratuit en phase 2.
 
 ## Questions que le jury peut poser
 
-1. Pourquoi .NET 10 et pas .NET 11, plus récent ? → .NET 11 est une version STS (support court) ; .NET 10 est LTS, supporté jusqu'en 2028.
+1. Pourquoi .NET 10 et pas .NET 11, plus récent ? → Attention : depuis 2025 les versions STS sont supportées 24 mois, donc .NET 11 et .NET 10 finissent tous deux vers novembre 2028 ; l'argument de durée ne tient pas. Les vrais arguments : .NET 10 a un an de correctifs (10.0.16), les bibliothèques utilisées (Npgsql, client RabbitMQ, authentification JWT) sont éprouvées dessus, et la LTS est le standard des entreprises.
 2. Pourquoi épingler les actions GitHub par SHA ? → En mars 2026, les étiquettes de `trivy-action` ont été déplacées vers du code malveillant qui volait les secrets des pipelines ; un SHA ne peut pas être déplacé.
 3. Comment empêchez-vous un secret d'arriver dans Git ? → `.gitignore`, blocage des secrets à l'envoi par GitHub, puis scan de secrets dans le pipeline (phase 5).
-4. Pourquoi k3d plutôt que Minikube ou un cloud ? → Léger (≈ 700 Mo pour un cluster vide, mesuré), gratuit, multi-nœuds possible, Traefik et metrics-server inclus. Limite : tout tourne sur un seul PC.
+4. Pourquoi k3d plutôt que Minikube ou un cloud ? → Léger : le nœud k3s d'un cluster vide utilise 702 Mi (`kubectl top node`) ; côté Windows, la VM Docker passe de 578 Mo à 2 979 Mo et la RAM libre de 4,04 à 2,9 Go (cache compris) — il faut savoir distinguer ces chiffres. Gratuit, multi-nœuds possible, Traefik et metrics-server inclus. Limite : tout tourne sur un seul PC.
 5. Pourquoi un dépôt public ? → Serveurs d'exécution GitHub plus puissants (4 vCPU / 16 Go), minutes illimitées, outils de sécurité et SonarQube Cloud gratuits.

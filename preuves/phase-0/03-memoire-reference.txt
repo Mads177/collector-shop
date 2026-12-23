@@ -2,7 +2,7 @@
 ## docker info (limite VM)
 MemTotal=8244133888 octets, CPUs=8
 
-### A. Docker au repos (aucun conteneur)
+### A. Docker au repos (aucun conteneur en cours d'exécution)
 [MASQUÉ : 20 conteneurs arrêtés appartenant à d'autres projets, noms retirés — aucun conteneur en cours d'exécution]
 RAM Windows libre: 4,04 Go / 15,85 Go
 vmmemWSL (VM Docker) : 578 Mo
