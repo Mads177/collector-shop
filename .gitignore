@@ -46,4 +46,6 @@ Thumbs.db
 .claude/settings.local.json
 .claude/grille-locale.md
 .claude/suivi-grille-local.md
+.claude/journal-ia-local.md
+docs/journal-ia.md
 docs/suivi-grille.md

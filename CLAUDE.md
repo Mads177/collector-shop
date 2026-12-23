@@ -21,7 +21,7 @@ Le prompt complet est dans `PROMPT_COLLECTOR.md` (local, non publié). Les docum
 - L'IA réalise le maximum (code, infrastructure, tests, mesures, schémas, diaporama) ; l'utilisatrice relit, teste, modifie et décide.
 - Textes du dossier et de l'oral : l'IA écrit un **premier jet**, l'utilisatrice réécrit.
 - Après chaque lot : une fiche simple dans `docs/comprendre/` (rôle des fichiers, pourquoi, questions possibles du jury).
-- Tenir `docs/journal-ia.md` à jour (date, tâche, apport de l'IA, décision humaine).
+- Tenir `.claude/journal-ia-local.md` à jour (date, tâche, apport de l'IA, décision humaine). Fichier personnel, jamais publié.
 - Architecture, périmètre et arbitrages ne se délèguent pas aux sous-agents.
 - **Bilans et remarques de chaque phase** (jury compris) : ajoutés au deck de suivi unique (slides Claude), à chaque fin de phase.
 - **Tous les schémas en Mermaid**, sources dans `docs/schemas/`.
@@ -29,9 +29,10 @@ Le prompt complet est dans `PROMPT_COLLECTOR.md` (local, non publié). Les docum
 ## Git et GitHub
 
 - `main` toujours déployable, protégée : pull request obligatoire, fusion en squash, push forcé interdit. **C'est l'utilisatrice qui fusionne.**
-- Une issue par user story, tâche, expérimentation, bug ou remédiation ; une branche courte par issue (`feat/12-depot-article`) ; une PR par issue avec `Closes #12`.
+- Une issue par user story, tâche, expérimentation, bug ou remédiation ; une branche courte par issue (`feat/12-depot-article`) ; une PR par lot cohérent, qui peut fermer plusieurs issues (`Closes #12`, `Closes #13`).
 - Commits Conventional Commits (`feat`, `fix`, `test`, `docs`, `ci`, `chore`), petits et cohérents. **Messages de commit et titres de PR en anglais** ; descriptions de PR, issues et documents en français.
-- **Descriptions de PR courtes, sans mention « généré par Claude ».**
+- **Avant de créer une PR** : montrer à l'utilisatrice le contenu, le découpage et la description, puis attendre son accord.
+- **Descriptions de PR courtes, sans mention « généré par Claude »**, sans rubrique vide ou évidente (« Tests effectués » et « Impact sécurité » seulement s'il y a quelque chose à dire).
 - Deux issues « En cours » au maximum sur le tableau Projects.
 - Faille exploitable : avis de sécurité privé, jamais d'issue publique détaillée.
 - Actions GitHub fixées par **SHA complet** (incident trivy-action, mars 2026). Droits minimaux du pipeline.
@@ -45,4 +46,4 @@ Le prompt complet est dans `PROMPT_COLLECTOR.md` (local, non publié). Les docum
 
 ## Arborescence
 
-`src/` (frontend, catalog-api, moderation-worker, notification-api) · `tests/` (acceptance, load) · `deploy/` · `experimentations/` · `docs/` (adr, comprendre, experimentations, schemas, qualite, securite, competences, versions.md, journal-ia.md) · `preuves/` · `livrables/` (dossier, diaporama).
+`src/` (frontend, catalog-api, moderation-worker, notification-api) · `tests/` (acceptance, load) · `deploy/` · `experimentations/` · `docs/` (adr, comprendre, experimentations, schemas, qualite, securite, competences, versions.md) · `preuves/` · `livrables/` (dossier, diaporama).
