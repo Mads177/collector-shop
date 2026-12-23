@@ -7,10 +7,11 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; ve
 ### Ajouté
 - Initialisation du dépôt : README, règles de contribution, politique de sécurité, versions vérifiées des outils, preuves d'installation et mesure mémoire de référence.
 - Licence MIT (#2).
-- Modèles d'issues et de PR, arborescence, `CLAUDE.md`, sous-agents, suivi de la grille, fiche de compréhension de la phase 0 (#3).
+- Modèles d'issues et de PR, arborescence, `CLAUDE.md`, sous-agents, fiche de compréhension de la phase 0 (#3).
 - Preuves des réglages du dépôt et du diagnostic `host.docker.internal`.
 
 ### Modifié
+- Suivi de l'évaluation retiré du dépôt : il reste local.
 - Corrections après la revue du jury de la phase 0 (exactitude des versions, chiffres mémoire, argumentaire .NET 10).
 
 ### Sécurité

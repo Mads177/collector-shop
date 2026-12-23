@@ -35,9 +35,9 @@
 - **Correctif** : `k3d cluster create … --api-port 127.0.0.1:6550` → l'API est jointe par la boucle locale.
 - **Preuves** : `preuves/phase-0/03-memoire-reference.txt` (échec puis succès) et `04-preuves-complementaires.txt` (ligne du fichier `hosts`, résolution DNS et IP Wi-Fi identiques).
 
-## Point à préparer : « environnement managé » (critère 5)
+## Point à préparer : k3d est-il un vrai environnement d'exécution ?
 
-La grille exige un POC exécuté dans un « environnement managé ». Les consignes acceptent « un orchestrateur ou un fournisseur cloud » et citent Minikube en exemple : k3d est du même type. Argument : ce n'est pas une exécution « en local sur l'hôte », car Kubernetes gère le cycle de vie des conteneurs (redémarrage, réplication, autoscaling, réseau). Une fiche de décision (ADR) comparera k3d à un cluster cloud gratuit en phase 2.
+k3d est un orchestrateur du même type que Minikube. L'application n'est pas lancée directement sur le PC : Kubernetes gère le cycle de vie des conteneurs (redémarrage, réplication, autoscaling, réseau). Une fiche de décision (ADR) comparera k3d à un cluster cloud gratuit en phase 2.
 
 ## Questions que le jury peut poser
 

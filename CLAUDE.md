@@ -2,16 +2,15 @@
 
 Projet individuel d'évaluation CESI MAALSI « Superviser et assurer le développement des applications logicielles ».
 POC de Collector.shop. Soutenance : 22/03/2027, 20 min + 15 min, devant des spécialistes du développement.
-Objectif : note A (moyenne ≥ 4,6/5). La grille note 5, 4, 2 ou 1 : pas de 3.
 
-Le prompt complet est dans `PROMPT_COLLECTOR.md` (local, non publié). Les documents du CESI (consignes, contexte, grille) font autorité sur le prompt et ne sont **jamais** publiés.
+Le prompt complet est dans `PROMPT_COLLECTOR.md` (local, non publié). Les documents du CESI (consignes, contexte, grille) font autorité sur le prompt et ne sont **jamais** publiés, même résumés. Le suivi de l'évaluation reste local : `.claude/suivi-grille-local.md`.
 
 ## Règles non négociables
 
 1. **Rien d'inventé.** Toute mesure, capture, difficulté ou résultat vient d'une exécution réelle, avec sa preuve datée dans `preuves/` (commande, date, sortie brute). Sinon : « à mesurer ».
 2. **Validation à chaque étape.** Fin de phase : bilan d'une page (fait + preuves, incertain, note du `jury`, 3 questions de compréhension, décisions attendues), puis attendre un accord explicite.
 3. **Tout doit être explicable** par l'utilisatrice : pour chaque choix, pourquoi, alternatives, limites. Sinon on simplifie.
-4. **Simplicité d'abord.** Chaque brique répond à une exigence du sujet ou à un critère de la grille.
+4. **Simplicité d'abord.** Chaque brique répond à une exigence du sujet.
 5. **Réel et cible séparés** dans tous les schémas et documents (fait dans le POC / prévu en production).
 6. **Français, phrases courtes**, terme technique défini à sa première apparition. Documents pour le jury : vocabulaire technique précis.
 7. **Versions vérifiées** sur la documentation officielle avant adoption (version, support, licence, gratuité). Voir `docs/versions.md`.
@@ -46,4 +45,4 @@ Le prompt complet est dans `PROMPT_COLLECTOR.md` (local, non publié). Les docum
 
 ## Arborescence
 
-`src/` (frontend, catalog-api, moderation-worker, notification-api) · `tests/` (acceptance, load) · `deploy/` · `experimentations/` · `docs/` (adr, comprendre, experimentations, schemas, qualite, securite, competences, versions.md, suivi-grille.md, journal-ia.md) · `preuves/` · `livrables/` (dossier, diaporama).
+`src/` (frontend, catalog-api, moderation-worker, notification-api) · `tests/` (acceptance, load) · `deploy/` · `experimentations/` · `docs/` (adr, comprendre, experimentations, schemas, qualite, securite, competences, versions.md, journal-ia.md) · `preuves/` · `livrables/` (dossier, diaporama).
