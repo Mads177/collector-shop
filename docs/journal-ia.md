@@ -5,6 +5,7 @@ Règle de l'école retenue : l'IA peut écrire un **premier jet** des textes ; j
 
 | Date | Tâche | Apport de l'IA | Ce que j'ai décidé ou modifié |
 |---|---|---|---|
+| 2026-12-23 | Phase 1 : processus de développement | Premier jet des six documents (indicateurs, tests, CI/CD, DevSecOps, compétences, formation), trois schémas Mermaid, vérification des sources. Agent `jury` : 24 défauts relevés, dont 2 bloquants (indicateur I5, évaluation de la formation) ; corrigés avant envoi | Accord pour démarrer la phase 1 ; commits et titres de PR en anglais. Relecture : à compléter |
 | 2026-12-23 | Suivi du projet | Deck de suivi (bilan de la phase 0), création des 7 issues, tableau rendu public | Demande d'un suivi en slides à chaque phase et de schémas en Mermaid |
 | 2026-12-17 | Lecture du sujet et cadrage | Synthèse des consignes, du contexte et de la grille ; liste des risques ; plan de la phase 0 | Choix : dépôt public `collector-shop`, dossier Word réalisé, premier jet IA autorisé, pas de calendrier imposé |
 | 2026-12-17 | Vérification des versions | Recherche sur les sources officielles, rédaction de `docs/versions.md` | Validation des versions et des installations |

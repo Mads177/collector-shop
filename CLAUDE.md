@@ -30,7 +30,7 @@ Le prompt complet est dans `PROMPT_COLLECTOR.md` (local, non publié). Les docum
 
 - `main` toujours déployable, protégée : pull request obligatoire, fusion en squash, push forcé interdit. **C'est l'utilisatrice qui fusionne.**
 - Une issue par user story, tâche, expérimentation, bug ou remédiation ; une branche courte par issue (`feat/12-depot-article`) ; une PR par issue avec `Closes #12`.
-- Commits Conventional Commits (`feat`, `fix`, `test`, `docs`, `ci`, `chore`), petits et cohérents.
+- Commits Conventional Commits (`feat`, `fix`, `test`, `docs`, `ci`, `chore`), petits et cohérents. **Messages de commit et titres de PR en anglais** ; descriptions de PR, issues et documents en français.
 - **Descriptions de PR courtes, sans mention « généré par Claude ».**
 - Deux issues « En cours » au maximum sur le tableau Projects.
 - Faille exploitable : avis de sécurité privé, jamais d'issue publique détaillée.
