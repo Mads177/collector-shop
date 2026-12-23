@@ -1,0 +1,28 @@
+%% Cycle DevSecOps de Collector.shop - vue pour projection
+%%{init: {'theme':'base','flowchart':{'wrappingWidth':340},'themeVariables':{'edgeLabelBackground':'#ffffff','fontFamily':'Arial','fontSize':'18px','lineColor':'#12262b'}}}%%
+flowchart TB
+    subgraph R1["Développement"]
+        direction LR
+        P["<b>1. Planifier</b><br/>Exigences de sécurité"]
+        C["<b>2. Concevoir</b><br/>Analyse de menaces"]
+        D["<b>3. Coder</b><br/>Secrets bloqués, relecture"]
+        B["<b>4. Construire</b><br/>Code et dépendances analysés"]
+        P --> C --> D --> B
+    end
+    subgraph R2["Livraison et exploitation"]
+        direction LR
+        T["<b>5. Tester</b><br/>Droits et parcours vérifiés"]
+        L["<b>6. Livrer</b><br/>Image scannée, SBOM"]
+        Y["<b>7. Déployer</b><br/>Approbation, retour arrière"]
+        X["<b>8. Exploiter</b><br/>Alertes, correctifs"]
+        T --> L --> Y --> X
+    end
+    R1 --> R2
+    R2 -.-> RET(["Retour à l'étape 1 : incidents, failles et mesures alimentent le backlog"])
+
+    classDef poc fill:#dcebe8,stroke:#14505c,stroke-width:2px,color:#12262b
+    classDef mixte fill:#fff3df,stroke:#a3420f,stroke-width:2px,stroke-dasharray:6 4,color:#12262b
+    class P,C,D,B,T,RET poc
+    class L,Y,X mixte
+    style R1 fill:#ffffff,stroke:#9db5b2
+    style R2 fill:#ffffff,stroke:#9db5b2
